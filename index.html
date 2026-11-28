@@ -1,73 +1,301 @@
+
 <!DOCTYPE html>
 <html lang="az">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ASTRÉA — astrologiya, bürclər, doğum xəritəsi və kosmik uyğunluq.">
 <title>ASTRÉA — The Universe Within You</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#090711;--panel:#151020;--panel2:#1d162b;--gold:#d8b56d;--gold2:#f1dba5;--lav:#b9a3e8;--muted:#aaa1b8;--white:#f8f4ff;--line:rgba(216,181,109,.2);--shadow:0 20px 70px rgba(0,0,0,.35)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#241637 0,transparent 36%),radial-gradient(ellipse at 5% 35%,#17102b 0,transparent 35%),var(--bg);color:var(--white);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1160px,92%);margin:auto}.topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--lav),transparent)}header{position:sticky;top:0;z-index:10;background:rgba(9,7,17,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{font-family:"Cormorant Garamond",serif;font-size:31px;letter-spacing:5px;color:var(--gold2)}.brand small{display:block;font:9px "DM Sans";letter-spacing:3px;color:var(--muted);margin-top:-4px}.links{display:flex;gap:25px;align-items:center;color:#d5cddd;font-size:13px}.links a:hover{color:var(--gold2)}.navright{display:flex;gap:10px;align-items:center}.lang,.menu-btn{border:1px solid var(--line);background:transparent;color:var(--gold2);padding:9px 12px;border-radius:30px;cursor:pointer}.menu-btn{display:none}.hero{padding:92px 0 78px;min-height:560px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:10px;font-weight:600}.hero h1{font:500 clamp(48px,6.5vw,82px)/.98 "Cormorant Garamond",serif;margin:20px 0}.hero h1 em{color:var(--gold2);font-weight:400}.hero p{color:#c0b8cc;line-height:1.8;max-width:520px;font-size:15px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:30px;border:1px solid var(--gold);background:linear-gradient(135deg,#d9b66f,#a98448);color:#17101f;font-weight:700;font-size:12px;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:transparent;color:var(--gold2)}.orb-wrap{display:grid;place-items:center;min-height:370px;position:relative}.orb{width:min(350px,75vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(216,181,109,.5);display:grid;place-items:center;position:relative;box-shadow:0 0 70px rgba(160,117,214,.15),inset 0 0 60px rgba(160,117,214,.12)}.orb:before,.orb:after{content:"";position:absolute;border:1px solid rgba(185,163,232,.35);border-radius:50%;inset:18px}.orb:after{inset:42px;border-color:rgba(216,181,109,.35)}.orb-core{font-size:105px;color:var(--gold2);text-shadow:0 0 35px rgba(216,181,109,.5)}.star{position:absolute;color:var(--gold2);font-size:18px}.s1{top:7%;left:22%}.s2{right:8%;top:28%}.s3{bottom:10%;left:15%}.s4{right:19%;bottom:7%}.section{padding:72px 0}.section-head{text-align:center;margin:0 auto 36px;max-width:650px}.section-head h2{font:500 clamp(34px,4vw,49px) "Cormorant Garamond",serif;margin:12px 0}.section-head p{color:var(--muted);font-size:13px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:linear-gradient(145deg,rgba(31,23,45,.94),rgba(17,13,27,.95));border:1px solid rgba(216,181,109,.16);border-radius:17px;padding:22px;transition:.25s;box-shadow:var(--shadow)}.card:hover{transform:translateY(-4px);border-color:rgba(216,181,109,.55)}.zodiac{font-size:34px;color:var(--gold2)}.card h3{font:600 24px "Cormorant Garamond",serif;margin:10px 0 4px}.dates{color:var(--gold);font-size:10px;letter-spacing:1px}.card p{font-size:12px;color:var(--muted);line-height:1.65;min-height:40px}.text-link{color:var(--gold2);font-size:11px;font-weight:600}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:27px}.feature .ico{font-size:27px}.feature h3{font:600 25px "Cormorant Garamond",serif;margin:15px 0 7px}.feature p{font-size:12px;line-height:1.7;color:var(--muted)}.feature .text-link{display:inline-block;margin-top:8px}.birth-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:center;background:linear-gradient(120deg,rgba(44,29,62,.9),rgba(18,13,28,.95));border:1px solid var(--line);border-radius:24px;padding:36px}.birth-panel h2{font:500 43px "Cormorant Garamond",serif;margin:12px 0}.birth-panel p{color:var(--muted);font-size:13px;line-height:1.8}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:var(--gold2);letter-spacing:1px}.field input,.field select{width:100%;background:#100c1a;color:var(--white);border:1px solid rgba(216,181,109,.28);border-radius:10px;padding:12px;outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}.notice{font-size:10px;color:#93899f;margin-top:12px;line-height:1.6}.result{display:none;margin-top:14px;padding:13px;border-radius:10px;background:rgba(185,163,232,.1);border:1px solid rgba(185,163,232,.25);font-size:12px;line-height:1.6;color:#ded4f2}.quote{text-align:center;padding:50px 20px;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}.quote blockquote{font:italic 30px "Cormorant Garamond",serif;color:var(--gold2);max-width:760px;margin:0 auto 12px}.quote span{font-size:10px;color:var(--muted);letter-spacing:2px}footer{padding:45px 0 25px}.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:28px}.foot p{font-size:11px;color:var(--muted);max-width:330px;line-height:1.7}.footlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#c7bed2}.copyright{text-align:center;color:#71697d;font-size:10px;padding-top:20px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#211831;border:1px solid var(--line);padding:12px 18px;border-radius:30px;color:var(--gold2);font-size:12px;display:none;z-index:30}
-@media(max-width:850px){.links{display:none;position:absolute;top:78px;left:0;right:0;padding:22px;background:#100c1a;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu-btn{display:block}.hero{grid-template-columns:1fr;text-align:center;padding-top:65px}.hero p{margin:auto}.actions{justify-content:center}.orb-wrap{min-height:300px}.orb{width:270px}.grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:1fr}.birth-panel{grid-template-columns:1fr;padding:25px}}
-@media(max-width:480px){.brand{font-size:25px}.nav{height:68px}.links{top:68px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:15px}.card h3{font-size:20px}.zodiac{font-size:28px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{font-size:54px}.section{padding:55px 0}}
+:root {
+ --bg:#100b20;--card:#211735;--gold:#e6c68b;
+ --purple:#a78bfa;--text:#f8f1ff;--muted:#b9accb;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at top,#38204e,#100b20 65%);
+ color:var(--text);font-family:Georgia,serif;
+}
+header{
+ padding:25px 7%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #ffffff18;
+ position:sticky;top:0;background:#100b20ed;z-index:10;
+}
+.logo{font-size:28px;letter-spacing:5px;color:var(--gold)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+button{
+ cursor:pointer;border:0;border-radius:25px;padding:12px 20px;
+ background:linear-gradient(110deg,#c5a2f4,#e6c68b);
+ color:#24152f;font-weight:bold;
+}
+.hero{text-align:center;padding:100px 20px 75px}
+.hero h1{font-size:clamp(42px,8vw,76px);color:var(--gold);margin:0}
+.hero p{color:var(--muted);font-size:17px;line-height:1.8}
+.eyebrow{letter-spacing:5px;color:var(--purple);font-size:12px}
+section{padding:55px 7%;max-width:1200px;margin:auto}
+h2{color:var(--gold);font-size:30px;text-align:center}
+.subtitle{text-align:center;color:var(--muted);margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{
+ background:linear-gradient(145deg,#291c40,#191126);
+ border:1px solid #d5b6f32b;border-radius:18px;padding:25px;
+ text-align:center;transition:.3s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.symbol{font-size:36px;margin-bottom:12px}
+.card h3{color:var(--gold)}
+.card p{color:var(--muted);line-height:1.7;font-size:14px}
+.price{font-size:26px;color:var(--gold);margin:18px}
+input,select{
+ width:100%;padding:14px;margin:8px 0;border-radius:10px;
+ background:#130e21;border:1px solid #6e568b;color:white;
+}
+label{display:block;text-align:left;color:var(--muted);font-size:13px}
+.panel{max-width:600px;margin:auto}
+.result{
+ margin-top:20px;padding:20px;border-radius:14px;
+ background:#130e21;border:1px solid #a78bfa;
+ line-height:1.8;display:none;
+}
+.tarot-card{
+ min-height:180px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ background:linear-gradient(140deg,#51336e,#171024);
+ border:1px solid var(--gold);border-radius:15px;padding:20px;
+}
+.tarot-card strong{font-size:45px;color:var(--gold)}
+footer{text-align:center;padding:40px;color:var(--muted);border-top:1px solid #ffffff20}
+.small{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="topline"></div>
-<header><div class="wrap nav">
-<a class="brand" href="#">ASTRÉA<small>THE UNIVERSE WITHIN YOU</small></a>
-<nav class="links" id="navlinks"><a href="#horoscope" data-i="navHoroscope">Bürclər</a><a href="#services" data-i="navServices">Xidmətlər</a><a href="#birth" data-i="navBirth">Doğum xəritəsi</a><a href="#about" data-i="navAbout">Haqqımızda</a></nav>
-<div class="navright"><button class="lang" id="langBtn">EN</button><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button></div>
-</div></header>
-<main>
-<section class="wrap hero">
-<div><div class="eyebrow" data-i="eyebrow">Ulduzların dilini kəşf et</div><h1 data-i="heroTitle">Kainatın sirri<br><em>sənin içindədir.</em></h1><p data-i="heroText">Astrologiyanın qədim hikmətini kəşf et. Bürcünü tanı, doğum xəritənin hekayəsini öyrən və kosmosun sənə ilham verməsinə icazə ver.</p><div class="actions"><a class="btn" href="#birth" data-i="heroCta">Doğum xəritəmi kəşf et</a><a class="btn secondary" href="#horoscope" data-i="heroSecondary">Bürclərə bax</a></div></div>
-<div class="orb-wrap"><div class="orb"><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✧</span><span class="star s4">✦</span><div class="orb-core">☾</div></div></div>
+<header>
+ <div class="logo">✧ ASTRÉA</div>
+ <nav>
+  <a href="#home">Ana səhifə</a>
+  <a href="#birth">Doğum xəritəsi</a>
+  <a href="#tarot">Tarot</a>
+  <a href="#horoscope">Bürclər</a>
+  <a href="#premium">Premium</a>
+ </nav>
+ <button onclick="toggleLanguage()">AZ / EN</button>
+</header>
+
+<div class="hero" id="home">
+ <div class="eyebrow">DISCOVER YOUR COSMIC STORY</div>
+ <h1>ASTRÉA</h1>
+ <p>The Universe Within You</p>
+ <p>Kainatın sənin üçün yazdığı hekayəni kəşf et.<br>
+ Astrologiya, numerologiya və kosmik enerji dünyasına xoş gəlmisən.</p>
+ <a href="#birth"><button>Doğum xəritəmi yarat ✧</button></a>
+</div>
+
+<section id="birth">
+ <h2>✧ Doğum xəritən</h2>
+ <p class="subtitle">Öz astroloji dünyanı kəşf et</p>
+ <div class="card panel">
+  <form id="birthForm">
+   <label>Adın</label>
+   <input id="name" placeholder="Adını daxil et" required>
+   <label>Doğum tarixi</label>
+   <input type="date" id="birthDate" required>
+   <label>Doğum saatı</label>
+   <input type="time" id="birthTime" required>
+   <label>Doğulduğun şəhər</label>
+   <input id="city" placeholder="Məsələn: Bakı" required>
+   <button type="submit">Xəritəmi hesabla</button>
+  </form>
+  <div class="result" id="birthResult"></div>
+ </div>
+ <p class="small" style="text-align:center">İlkin versiya yalnız Günəş bürcünü müəyyən edir. Tam planet, ev və yüksələn hesablamaları hələ qoşulmayıb.</p>
 </section>
-<section class="section wrap" id="horoscope"><div class="section-head"><div class="eyebrow" data-i="zodiacEyebrow">Sənin kosmik enerjin</div><h2 data-i="zodiacTitle">12 bürc, 12 fərqli hekayə</h2><p data-i="zodiacText">Bürcünü seç və onun xarakteri, enerjisi və astroloji simvolikası ilə tanış ol.</p></div><div class="grid" id="zodiacGrid"></div></section>
-<section class="section wrap" id="services"><div class="section-head"><div class="eyebrow" data-i="servicesEyebrow">ASTRÉA təcrübəsi</div><h2 data-i="servicesTitle">Kosmik dünyanı daha yaxından tanı</h2><p data-i="servicesText">Astrologiya səyahətinə başlamaq üçün əsas istiqamətlər.</p></div><div class="feature-grid">
-<article class="card feature"><div class="ico">✧</div><h3 data-i="f1title">Doğum xəritəsi</h3><p data-i="f1text">Doğum anındakı planet mövqeləri və astroloji xəritənin fərdi şərhi.</p><a class="text-link" href="#birth" data-i="explore">Kəşf et →</a></article>
-<article class="card feature"><div class="ico">♡</div><h3 data-i="f2title">Sevgi uyğunluğu</h3><p data-i="f2text">İki insanın bürcləri və doğum məlumatları əsasında münasibət dinamikasına baxış.</p><a class="text-link" href="#birth" data-i="explore">Kəşf et →</a></article>
-<article class="card feature"><div class="ico">☼</div><h3 data-i="f3title">Gündəlik ulduz falı</h3><p data-i="f3text">Günün enerjisi, düşünmək və özünü müşahidə etmək üçün astroloji ilham.</p><a class="text-link" href="#horoscope" data-i="explore">Kəşf et →</a></article>
-</div></section>
-<section class="section wrap" id="birth"><div class="birth-panel"><div><div class="eyebrow" data-i="birthEyebrow">Sənin şəxsi kosmosun</div><h2 data-i="birthTitle">Doğum xəritənin səyahətinə başla</h2><p data-i="birthText">Doğum məlumatlarını daxil et. Hazırkı demo forma məlumatları qəbul edir, lakin hələ planet mövqelərini hesablamır. Real xəritə hesablamasını növbəti mərhələdə əlavə edəcəyik.</p></div>
-<div><form id="birthForm" class="formgrid"><div class="field"><label data-i="nameLabel" for="personName">ADIN</label><input id="personName" required placeholder="Adın"></div><div class="field"><label data-i="dateLabel" for="birthDate">DOĞUM TARİXİ</label><input id="birthDate" type="date" required></div><div class="field"><label data-i="timeLabel" for="birthTime">DOĞUM SAATI</label><input id="birthTime" type="time" required></div><div class="field"><label data-i="cityLabel" for="birthCity">DOĞUM ŞƏHƏRİ</label><input id="birthCity" required placeholder="Bakı, Azərbaycan"></div><div class="field full"><button class="btn" type="submit" data-i="birthSubmit">Məlumatlarımı göndər</button></div></form><div class="result" id="formResult" role="status"></div><div class="notice" data-i="privacyNote">Demo versiya: məlumatlar serverə göndərilmir və səhifə yenilənəndə saxlanmır. Məxfilik sistemi qurulana qədər həssas məlumat daxil etmə.</div></div>
-</div></section>
-<section class="quote" id="about"><blockquote data-i="quote">“Ulduzlar taleyimizi müəyyən etmir; onlar özümüzü tanımaq üçün bir güzgü ola bilər.”</blockquote><span>ASTRÉA · THE UNIVERSE WITHIN YOU</span></section>
-</main>
-<footer><div class="wrap"><div class="foot"><div><a class="brand" href="#">ASTRÉA<small>THE UNIVERSE WITHIN YOU</small></a><p data-i="footerText">Astrologiya, özünü tanıma və kosmik ilham üçün yaradılmış rəqəmsal məkan.</p></div><div class="footlinks"><a href="#horoscope" data-i="navHoroscope">Bürclər</a><a href="#services" data-i="navServices">Xidmətlər</a><a href="#birth" data-i="navBirth">Doğum xəritəsi</a></div></div><div class="copyright">© 2026 ASTRÉA. <span data-i="rights">Bütün hüquqlar qorunur.</span> · <span data-i="disclaimer">Astrologiya əyləncə və özünürefleksiya məqsədlidir.</span></div></div></footer>
-<div class="toast" id="toast"></div>
+
+<section id="tarot">
+ <h2>✧ Günün Tarot Kartı</h2>
+ <p class="subtitle">Bir kart seç və günün mesajını kəşf et</p>
+ <div class="card panel">
+  <div class="tarot-card" id="tarotCard">
+   <strong>✧</strong>
+   <p>Kainatın mesajını almaq üçün düyməyə bas</p>
+  </div>
+  <br>
+  <button onclick="drawTarot()">Kartımı seç</button>
+ </div>
+</section>
+
+<section id="horoscope">
+ <h2>✧ Gündəlik Bürclər</h2>
+ <p class="subtitle">Bürcünü seç və gündəlik şərhini oxu</p>
+ <div class="grid" id="zodiacGrid"></div>
+</section>
+
+<section id="compatibility">
+ <h2>✧ Sevgi Uyğunluğu</h2>
+ <p class="subtitle">İki bürcün astroloji uyğunluğunu kəşf et</p>
+ <div class="card panel">
+  <label>Birinci bürc</label>
+  <select id="sign1"></select>
+  <label>İkinci bürc</label>
+  <select id="sign2"></select>
+  <button onclick="compatibility()">Uyğunluğu hesabla</button>
+  <div class="result" id="loveResult"></div>
+ </div>
+</section>
+
+<section id="premium">
+ <h2>✧ ASTRÉA Premium</h2>
+ <p class="subtitle">Özün haqqında daha dərin məlumat əldə et</p>
+ <div class="grid">
+  <div class="card">
+   <div class="symbol">☽</div>
+   <h3>Tam Doğum Xəritəsi</h3>
+   <p>Planetlər, 12 ev, aspektlər və ətraflı fərdi analiz.</p>
+   <div class="price">12.99 AZN</div>
+   <button onclick="buy('Tam Doğum Xəritəsi',12.99)">Almaq</button>
+  </div>
+  <div class="card">
+   <div class="symbol">♡</div>
+   <h3>Sevgi Uyğunluğu</h3>
+   <p>İki insanın sinastri və münasibət analizi.</p>
+   <div class="price">7.99 AZN</div>
+   <button onclick="buy('Sevgi Uyğunluğu',7.99)">Almaq</button>
+  </div>
+  <div class="card">
+   <div class="symbol">✧</div>
+   <h3>İllik Proqnoz</h3>
+   <p>12 ay üçün fərdi astroloji proqnoz.</p>
+   <div class="price">9.99 AZN</div>
+   <button onclick="buy('İllik Proqnoz',9.99)">Almaq</button>
+  </div>
+  <div class="card">
+   <div class="symbol">☉</div>
+   <h3>Karyera və Maliyyə</h3>
+   <p>İstedadlar, iş və maliyyə potensialının analizi.</p>
+   <div class="price">5.99 AZN</div>
+   <button onclick="buy('Karyera və Maliyyə',5.99)">Almaq</button>
+  </div>
+  <div class="card">
+   <div class="symbol">∞</div>
+   <h3>Numerologiya</h3>
+   <p>Həyat yolu rəqəmi və şəxsi il analizi.</p>
+   <div class="price">4.99 AZN</div>
+   <button onclick="buy('Numerologiya',4.99)">Almaq</button>
+  </div>
+ </div>
+ <p class="small" style="text-align:center">Premium xidmətlər hazırda nümayiş üçündür. Ödəniş sistemi hələ qoşulmayıb.</p>
+</section>
+
+<footer>
+ <div class="logo">✧ ASTRÉA ✧</div>
+ <p>The Universe Within You</p>
+ <p class="small">Astrologiya özünü tanımaq və əyləncə üçündür. Gələcəklə bağlı zəmanət vermir.</p>
+ <p>© 2026 ASTRÉA. All rights reserved.</p>
+</footer>
+
 <script>
-const zodiac=[
-{symbol:"♈",az:"Qoç",en:"Aries",dates:"21 MAR — 19 APR",element:"Od",elementEn:"Fire",desc:"Cəsarət, təşəbbüs və hərəkət enerjisi.",descEn:"Courage, initiative and the energy to act."},
-{symbol:"♉",az:"Buğa",en:"Taurus",dates:"20 APR — 20 MAY",element:"Torpaq",elementEn:"Earth",desc:"Sabitlik, səbir və gözəlliyə bağlılıq.",descEn:"Stability, patience and a love of beauty."},
-{symbol:"♊",az:"Əkizlər",en:"Gemini",dates:"21 MAY — 20 JUN",element:"Hava",elementEn:"Air",desc:"Maraq, ünsiyyət və çevik düşüncə.",descEn:"Curiosity, communication and agile thinking."},
-{symbol:"♋",az:"Xərçəng",en:"Cancer",dates:"21 JUN — 22 JUL",element:"Su",elementEn:"Water",desc:"Həssaslıq, intuisiya və qayğı.",descEn:"Sensitivity, intuition and nurturing."},
-{symbol:"♌",az:"Şir",en:"Leo",dates:"23 JUL — 22 AUG",element:"Od",elementEn:"Fire",desc:"Yaradıcılıq, səxavət və özünüifadə.",descEn:"Creativity, generosity and self-expression."},
-{symbol:"♍",az:"Qız",en:"Virgo",dates:"23 AUG — 22 SEP",element:"Torpaq",elementEn:"Earth",desc:"Diqqət, təhlil və faydalı olmaq istəyi.",descEn:"Attention, analysis and a desire to be useful."},
-{symbol:"♎",az:"Tərəzi",en:"Libra",dates:"23 SEP — 22 OCT",element:"Hava",elementEn:"Air",desc:"Tarazlıq, harmoniya və tərəfdaşlıq.",descEn:"Balance, harmony and partnership."},
-{symbol:"♏",az:"Əqrəb",en:"Scorpio",dates:"23 OCT — 21 NOV",element:"Su",elementEn:"Water",desc:"Dərinlik, transformasiya və iradə.",descEn:"Depth, transformation and determination."},
-{symbol:"♐",az:"Oxatan",en:"Sagittarius",dates:"22 NOV — 21 DEC",element:"Od",elementEn:"Fire",desc:"Kəşf, azadlıq və geniş dünyagörüşü.",descEn:"Exploration, freedom and a broad outlook."},
-{symbol:"♑",az:"Oğlaq",en:"Capricorn",dates:"22 DEC — 19 JAN",element:"Torpaq",elementEn:"Earth",desc:"Məqsədyönlülük, məsuliyyət və səbir.",descEn:"Ambition, responsibility and patience."},
-{symbol:"♒",az:"Dolça",en:"Aquarius",dates:"20 JAN — 18 FEB",element:"Hava",elementEn:"Air",desc:"Orijinallıq, yenilik və müstəqillik.",descEn:"Originality, innovation and independence."},
-{symbol:"♓",az:"Balıqlar",en:"Pisces",dates:"19 FEB — 20 MAR",element:"Su",elementEn:"Water",desc:"Təxəyyül, empatiya və ruhani həssaslıq.",descEn:"Imagination, empathy and spiritual sensitivity."}
+const signs=[
+ ["Qoç","♈","03-21","04-19","Bu gün təşəbbüs göstərmək və yeni başlanğıclar üçün enerjili ola bilərsən."],
+ ["Buğa","♉","04-20","05-20","Səbir və sabitlik bu gün sənə kömək edə bilər."],
+ ["Əkizlər","♊","05-21","06-20","Ünsiyyət və yeni fikirlər günün əsas mövzusu ola bilər."],
+ ["Xərçəng","♋","06-21","07-22","Duyğularına vaxt ayır və öz rahatlığını qoru."],
+ ["Şir","♌","07-23","08-22","Yaradıcılığını göstərmək üçün gözəl fürsətlər yarana bilər."],
+ ["Qız","♍","08-23","09-22","Planlarını qaydaya salmaq və detallara diqqət yetirmək faydalıdır."],
+ ["Tərəzi","♎","09-23","10-22","Münasibətlərdə balans və açıq ünsiyyət ön plana çıxır."],
+ ["Əqrəb","♏","10-23","11-21","Daxili hisslərini dinlə və qərarlarında tələsmə."],
+ ["Oxatan","♐","11-22","12-21","Yeni biliklər və fərqli təcrübələr sənə ilham verə bilər."],
+ ["Oğlaq","♑","12-22","01-19","Məqsədlərinə doğru kiçik, amma davamlı addımlar at."],
+ ["Dolça","♒","01-20","02-18","Fərqli düşünmək və yaradıcı ideyalar irəli sürmək vaxtıdır."],
+ ["Balıqlar","♓","02-19","03-20","İntuisiyan və xəyal gücün bu gün ön plana çıxa bilər."]
 ];
-const translations={
-az:{navHoroscope:"Bürclər",navServices:"Xidmətlər",navBirth:"Doğum xəritəsi",navAbout:"Haqqımızda",eyebrow:"Ulduzların dilini kəşf et",heroTitle:'Kainatın sirri<br><em>sənin içindədir.</em>',heroText:"Astrologiyanın qədim hikmətini kəşf et. Bürcünü tanı, doğum xəritənin hekayəsini öyrən və kosmosun sənə ilham verməsinə icazə ver.",heroCta:"Doğum xəritəmi kəşf et",heroSecondary:"Bürclərə bax",zodiacEyebrow:"Sənin kosmik enerjin",zodiacTitle:"12 bürc, 12 fərqli hekayə",zodiacText:"Bürcünü seç və onun xarakteri, enerjisi və astroloji simvolikası ilə tanış ol.",servicesEyebrow:"ASTRÉA təcrübəsi",servicesTitle:"Kosmik dünyanı daha yaxından tanı",servicesText:"Astrologiya səyahətinə başlamaq üçün əsas istiqamətlər.",f1title:"Doğum xəritəsi",f1text:"Doğum anındakı planet mövqeləri və astroloji xəritənin fərdi şərhi.",f2title:"Sevgi uyğunluğu",f2text:"İki insanın bürcləri və doğum məlumatları əsasında münasibət dinamikasına baxış.",f3title:"Gündəlik ulduz falı",f3text:"Günün enerjisi, düşünmək və özünü müşahidə etmək üçün astroloji ilham.",explore:"Kəşf et →",birthEyebrow:"Sənin şəxsi kosmosun",birthTitle:"Doğum xəritənin səyahətinə başla",birthText:"Doğum məlumatlarını daxil et. Hazırkı demo forma məlumatları qəbul edir, lakin hələ planet mövqelərini hesablamır. Real xəritə hesablamasını növbəti mərhələdə əlavə edəcəyik.",nameLabel:"ADIN",dateLabel:"DOĞUM TARİXİ",timeLabel:"DOĞUM SAATI",cityLabel:"DOĞUM ŞƏHƏRİ",birthSubmit:"Məlumatlarımı göndər",privacyNote:"Demo versiya: məlumatlar serverə göndərilmir və səhifə yenilənəndə saxlanmır. Məxfilik sistemi qurulana qədər həssas məlumat daxil etmə.",quote:"“Ulduzlar taleyimizi müəyyən etmir; onlar özümüzü tanımaq üçün bir güzgü ola bilər.”",footerText:"Astrologiya, özünü tanıma və kosmik ilham üçün yaradılmış rəqəmsal məkan.",rights:"Bütün hüquqlar qorunur.",disclaimer:"Astrologiya əyləncə və özünürefleksiya məqsədlidir.",namePlaceholder:"Adın",cityPlaceholder:"Bakı, Azərbaycan",formSuccess:"Təşəkkürlər, {name}! Forma nümayiş üçündür. Real doğum xəritəsi hesablamasını növbəti mərhələdə qoşacağıq.",element:"Element",read:"Bürcü tanı →"},
-en:{navHoroscope:"Zodiac",navServices:"Services",navBirth:"Birth chart",navAbout:"About",eyebrow:"Discover the language of the stars",heroTitle:'The universe<br><em>is within you.</em>',heroText:"Discover the ancient wisdom of astrology. Explore your zodiac sign, learn the story of your birth chart and let the cosmos inspire you.",heroCta:"Explore my birth chart",heroSecondary:"Explore zodiac signs",zodiacEyebrow:"Your cosmic energy",zodiacTitle:"12 signs, 12 unique stories",zodiacText:"Choose your sign and discover its character, energy and astrological symbolism.",servicesEyebrow:"The ASTRÉA experience",servicesTitle:"Explore the cosmos more deeply",servicesText:"Discover the main paths into your astrology journey.",f1title:"Birth chart",f1text:"A personal interpretation of planetary placements at the moment of your birth.",f2title:"Love compatibility",f2text:"Explore relationship dynamics through two people's zodiac signs and birth details.",f3title:"Daily horoscope",f3text:"A little cosmic inspiration for reflection and self-awareness each day.",explore:"Explore →",birthEyebrow:"Your personal cosmos",birthTitle:"Begin your birth chart journey",birthText:"Enter your birth details. This demo form accepts information but does not calculate planetary positions yet. We will add real chart calculations in the next stage.",nameLabel:"YOUR NAME",dateLabel:"DATE OF BIRTH",timeLabel:"TIME OF BIRTH",cityLabel:"BIRTH CITY",birthSubmit:"Submit my details",privacyNote:"Demo version: your details are not sent to a server or saved after refresh. Do not enter sensitive information until privacy features are implemented.",quote:"“The stars do not determine our fate; they can be a mirror for self-discovery.”",footerText:"A digital space for astrology, self-discovery and cosmic inspiration.",rights:"All rights reserved.",disclaimer:"Astrology is intended for entertainment and self-reflection.",namePlaceholder:"Your name",cityPlaceholder:"Baku, Azerbaijan",formSuccess:"Thank you, {name}! This is a demo form. We will connect real birth chart calculations in the next stage.",element:"Element",read:"Discover sign →"}
-};
-let lang="az";
-const grid=document.getElementById("zodiacGrid");
-function renderZodiac(){grid.innerHTML=zodiac.map(z=>`<article class="card"><div class="zodiac">${z.symbol}</div><h3>${z[lang]}</h3><div class="dates">${z.dates}</div><p>${lang==="az"?z.desc:z.descEn}</p><span class="text-link">${translations[lang].element}: ${lang==="az"?z.element:z.elementEn}</span></article>`).join("")}
-function setLang(next){lang=next;document.documentElement.lang=lang;document.getElementById("langBtn").textContent=lang==="az"?"EN":"AZ";document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(translations[lang][k])el.innerHTML=translations[lang][k]});document.getElementById("personName").placeholder=translations[lang].namePlaceholder;document.getElementById("birthCity").placeholder=translations[lang].cityPlaceholder;renderZodiac();document.title="ASTRÉA — The Universe Within You"}
-document.getElementById("langBtn").addEventListener("click",()=>setLang(lang==="az"?"en":"az"));
-document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("open"));
-document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
-document.getElementById("birthForm").addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("personName").value.trim();const msg=translations[lang].formSuccess.replace("{name}",name);const box=document.getElementById("formResult");box.textContent=msg;box.style.display="block"});
-renderZodiac();
+const cards=[
+ ["Günəş","☀️","Sevinc, aydınlıq və yeni başlanğıclar. Öz potensialını göstər."],
+ ["Ay","🌙","İntuisiya və daxili dünya. Hisslərini anlamağa çalış."],
+ ["Ulduz","⭐","Ümid, ilham və arzular. Özünə inan."],
+ ["Aşiqlər","♡","Seçimlər, münasibətlər və emosional yaxınlıq."],
+ ["İmperator","♛","Nizam, məsuliyyət və güclü qərarlar."],
+ ["Sehrbaz","✧","İstedadlarını istifadə et və imkanlarını qiymətləndir."],
+ ["Dünya","🌍","Tamamlanma, inkişaf və yeni mərhələyə keçid."],
+ ["Güc","🦁","Səbir, cəsarət və daxili güc."],
+ ["Ədalət","⚖️","Balans, dürüstlük və məsuliyyət."],
+ ["Tale Çarxı","☸️","Dəyişiklik və yeni imkanlar."],
+ ["Mülayimlik","🏺","Tarazlıq və səbir."],
+ ["Tənha","☽","Özünlə baş-başa qalmaq və düşünmək."]
+];
+const horoscopes=[
+ "Bu gün münasibətlərində səmimiyyətə üstünlük ver.",
+ "İş və maliyyə məsələlərində planlı davran.",
+ "Yeni ideyalar üçün özünə imkan yarat.",
+ "Özünü yormadan məqsədlərinə doğru irəlilə."
+];
+function sunSign(date){
+ const d=new Date(date+"T12:00:00");
+ const m=d.getUTCMonth()+1,day=d.getUTCDate();
+ const md=m*100+day;
+ const ranges=[
+ [321,419,0],[420,520,1],[521,620,2],[621,722,3],
+ [723,822,4],[823,922,5],[923,1022,6],[1023,1121,7],
+ [1122,1221,8],[1222,1231,9],[101,119,9],[120,218,10],[219,320,11]
+ ];
+ return ranges.find(r=>md>=r[0]&&md<=r[1])?.[3]??null;
+}
+document.getElementById("birthForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const date=document.getElementById("birthDate").value;
+ const name=document.getElementById("name").value;
+ const sign=sunSign(date);
+ const result=document.getElementById("birthResult");
+ result.style.display="block";
+ result.innerHTML=`<h3>${name}, sənin Günəş bürcün ${signs[sign][1]} ${signs[sign][0]}-dır!</h3>
+ <p>${signs[sign][4]}</p>
+ <p>Doğum tarixi: ${date}</p>
+ <p>Şəhər: ${document.getElementById("city").value}</p>
+ <p>Doğum saatı: ${document.getElementById("birthTime").value}</p>
+ <p class="small">Bu ilkin nəticədir, tam astronomik doğum xəritəsi deyil.</p>`;
+});
+function drawTarot(){
+ const c=cards[Math.floor(Math.random()*cards.length)];
+ document.getElementById("tarotCard").innerHTML=
+ `<strong>${c[1]}</strong><h3>${c[0]}</h3><p>${c[2]}</p>`;
+}
+function createZodiac(){
+ document.getElementById("zodiacGrid").innerHTML=signs.map((s,i)=>`
+ <div class="card">
+ <div class="symbol">${s[1]}</div>
+ <h3>${s[0]}</h3>
+ <p>${horoscopes[i%4]}</p>
+ <p class="small">Ümumi astroloji şərh</p>
+ </div>`).join("");
+}
+function fillSigns(){
+ const options=signs.map((s,i)=>`<option value="${i}">${s[1]} ${s[0]}</option>`).join("");
+ document.getElementById("sign1").innerHTML=options;
+ document.getElementById("sign2").innerHTML=options;
+}
+function compatibility(){
+ const a=Number(document.getElementById("sign1").value);
+ const b=Number(document.getElementById("sign2").value);
+ const element=["Od","Torpaq","Hava","Su"];
+ const group=[0,1,2,3,0,1,2,3,0,1,2,3];
+ const same=a===b;
+ const score=same?85:(group[a]===group[b]?88:((group[a]+group[b])%2===0?75:65));
+ const result=document.getElementById("loveResult");
+ result.style.display="block";
+ result.innerHTML=`<h3>${signs[a][0]} ${signs[b][0]} uyğunluğu</h3>
+ <p>Əyləncə məqsədli ümumi uyğunluq göstəricisi: ${score}%</p>
+ <p>${same?"Oxşar xüsusiyyətləriniz bir-birinizi anlamağa kömək edə bilər.":"Fərqli xarakterləriniz bir-birinizdən öyrənmək üçün imkan yarada bilər."}</p>
+ <p class="small">Bu faiz elmi ölçüm deyil və real sinastri hesablaması sayılmır.</p>`;
+}
+function buy(service,price){
+ alert(service+" — "+price.toFixed(2)+" AZN\n\nBu xidmət üçün ödəniş sistemi hələ qoşulmayıb.");
+}
+let english=false;
+function toggleLanguage(){
+ english=!english;
+ alert(english?"English mode is under development.":"Azərbaycan dili aktivdir.");
+}
+createZodiac();
+fillSigns();
 </script>
 </body>
 </html>
