@@ -1,1 +1,324 @@
 
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTRÉA — The Universe Within You</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold:#e7c47d;
+  --purple:#170b2c;
+  --light:#d9c9e8;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+ margin:0;background:radial-gradient(ellipse at top,#38205b,#10071e 65%);
+ color:#fff;font-family:Montserrat,sans-serif;
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 7%;border-bottom:1px solid #b58a6244;
+ position:sticky;top:0;background:#140a25ee;z-index:10;
+}
+.logo{font:30px Cinzel;color:var(--gold);letter-spacing:5px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:#eee;text-decoration:none;font-size:12px}
+nav a:hover{color:var(--gold)}
+button{
+ background:linear-gradient(120deg,#8c5ab4,#4c286f);
+ color:white;border:1px solid var(--gold);padding:12px 22px;
+ border-radius:30px;cursor:pointer;font-family:inherit;
+}
+button:hover{background:#9a70bd}
+.hero{
+ min-height:570px;text-align:center;padding:100px 20px 70px;
+ background:radial-gradient(circle at 50% 45%,#603b8144,transparent 60%);
+}
+.hero h1{font:clamp(55px,10vw,100px) Cinzel;color:var(--gold);margin:20px 0}
+.hero h2{font:17px Cinzel;letter-spacing:7px}
+.hero p{color:#d6c4e7;line-height:2}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px}
+.section{padding:65px 7%;text-align:center}
+.section h2{font:32px Cinzel;color:var(--gold)}
+.subtitle{color:#c7b7d6;font-size:13px;margin-bottom:35px}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:18px;margin-top:30px;
+}
+.card{
+ background:linear-gradient(145deg,#42275b88,#1a0d2cdd);
+ border:1px solid #b58a6270;border-radius:18px;padding:25px 16px;
+ transition:.3s;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.symbol{font-size:38px;color:var(--gold)}
+.card h3{font:19px Cinzel;color:var(--gold)}
+.card p{font-size:12px;color:#d3c4df;line-height:1.7}
+.panel{
+ max-width:650px;margin:25px auto;padding:30px;
+ background:#28153d;border:1px solid #a87a60;border-radius:20px;
+}
+input,select{
+ width:100%;padding:13px;margin:9px 0 18px;
+ background:#170c29;color:white;border:1px solid #a78aab;
+ border-radius:9px;font-family:inherit;
+}
+label{display:block;text-align:left;font-size:12px;color:var(--gold)}
+.result{margin-top:20px;color:#f1d69e;line-height:1.8}
+footer{
+ text-align:center;padding:35px;border-top:1px solid #a77c5644;
+ color:#bda9cf;font-size:12px;line-height:2;
+}
+#language{background:transparent;color:var(--gold)}
+@media(max-width:700px){
+ header{padding:15px 5%;flex-wrap:wrap;gap:12px}
+ nav{width:100%;justify-content:center;gap:12px;flex-wrap:wrap}
+ nav a{font-size:10px}
+ .hero{padding-top:65px}
+ .hero h2{font-size:12px;letter-spacing:3px}
+ .section{padding:45px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">☾ ASTRÉA</div>
+ <nav>
+  <a href="#home" data-az="Ana səhifə" data-en="Home">Ana səhifə</a>
+  <a href="#zodiac" data-az="Bürclər" data-en="Zodiacs">Bürclər</a>
+  <a href="#horoscope" data-az="Ulduz falı" data-en="Horoscope">Ulduz falı</a>
+  <a href="#love" data-az="Sevgi" data-en="Love">Sevgi</a>
+  <a href="#tarot" data-az="Tarot" data-en="Tarot">Tarot</a>
+  <button id="language" onclick="changeLanguage()">AZ / EN</button>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="eyebrow">✦ DISCOVER YOUR COSMIC DESTINY ✦</div>
+ <h1>ASTRÉA</h1>
+ <h2>THE UNIVERSE WITHIN YOU</h2>
+ <p id="heroText">Kainatın sirlərini kəşf et, ulduzların dilini öyrən.</p>
+ <a href="#zodiac"><button id="explore">Kəşf etməyə başla ✧</button></a>
+</section>
+
+<section class="section" id="zodiac">
+ <div class="eyebrow">✦ THE TWELVE SIGNS ✦</div>
+ <h2 id="zodiacTitle">12 Bürc</h2>
+ <p class="subtitle" id="zodiacSub">Öz bürcünü kəşf et və ulduzların sənə nə söylədiyini öyrən.</p>
+ <div class="cards" id="zodiacCards"></div>
+</section>
+
+<section class="section" id="horoscope">
+ <div class="eyebrow">✦ YOUR DAILY COSMIC MESSAGE ✦</div>
+ <h2 id="horoscopeTitle">Gündəlik Ulduz Falı</h2>
+ <p class="subtitle" id="horoscopeSub">Bürcünü seç və bugünkü mesajını oxu.</p>
+ <div class="panel">
+  <label id="signLabel">Bürcünü seç</label>
+  <select id="horoscopeSign"></select>
+  <button onclick="showHoroscope()" id="horoscopeButton">Ulduz falımı göstər ✨</button>
+  <div class="result" id="horoscopeResult"></div>
+ </div>
+</section>
+
+<section class="section" id="love">
+ <div class="eyebrow">✦ COSMIC CONNECTION ✦</div>
+ <h2 id="loveTitle">Sevgi Uyğunluğu</h2>
+ <p class="subtitle" id="loveSub">İki bürc arasındakı astroloji uyğunluğu kəşf et.</p>
+ <div class="panel">
+  <label id="firstLabel">Birinci bürc</label>
+  <select id="sign1"></select>
+  <label id="secondLabel">İkinci bürc</label>
+  <select id="sign2"></select>
+  <button onclick="compatibility()" id="loveButton">Uyğunluğu hesabla ❤️</button>
+  <div class="result" id="loveResult"></div>
+ </div>
+</section>
+
+<section class="section" id="tarot">
+ <div class="eyebrow">✦ MYSTICAL TAROT ✦</div>
+ <h2>Tarot</h2>
+ <p class="subtitle" id="tarotSub">Bir kart seç və onun simvolik mesajını kəşf et.</p>
+ <div class="panel">
+  <div style="font-size:65px;color:#e7c47d">✧ ☾ ✧</div>
+  <button onclick="drawTarot()" id="tarotButton">Kartımı seç 🔮</button>
+  <div class="result" id="tarotResult"></div>
+ </div>
+</section>
+
+<section class="section" id="birth">
+ <div class="eyebrow">✦ YOUR COSMIC BLUEPRINT ✦</div>
+ <h2 id="birthTitle">Doğum Xəritəsi</h2>
+ <p class="subtitle" id="birthSub">Doğum məlumatlarını daxil et və Günəş bürcünü öyrən.</p>
+ <div class="panel">
+  <label id="dateLabel">Doğum tarixi</label>
+  <input type="date" id="birthDate">
+  <label id="timeLabel">Doğum saatı</label>
+  <input type="time" id="birthTime">
+  <label id="placeLabel">Doğulduğun şəhər</label>
+  <input type="text" id="birthPlace" placeholder="Məsələn: Bakı">
+  <button onclick="birthSign()" id="birthButton">Bürcümü tap ✨</button>
+  <div class="result" id="birthResult"></div>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">ASTRÉA</div>
+ THE UNIVERSE WITHIN YOU ✧
+ <p>Astrologiya və tarot simvolik, əyləncə və özünü tanıma məqsədli məzmundur.</p>
+ <p>© 2026 ASTRÉA. All rights reserved.</p>
+</footer>
+
+<script>
+const signs=[
+ ["Qoç","Aries","♈","21 Mart – 19 Aprel"],
+ ["Buğa","Taurus","♉","20 Aprel – 20 May"],
+ ["Əkizlər","Gemini","♊","21 May – 20 İyun"],
+ ["Xərçəng","Cancer","♋","21 İyun – 22 İyul"],
+ ["Şir","Leo","♌","23 İyul – 22 Avqust"],
+ ["Qız","Virgo","♍","23 Avqust – 22 Sentyabr"],
+ ["Tərəzi","Libra","♎","23 Sentyabr – 22 Oktyabr"],
+ ["Əqrəb","Scorpio","♏","23 Oktyabr – 21 Noyabr"],
+ ["Oxatan","Sagittarius","♐","22 Noyabr – 21 Dekabr"],
+ ["Oğlaq","Capricorn","♑","22 Dekabr – 19 Yanvar"],
+ ["Dolça","Aquarius","♒","20 Yanvar – 18 Fevral"],
+ ["Balıqlar","Pisces","♓","19 Fevral – 20 Mart"]
+];
+let english=false;
+const descriptions=[
+ ["Cəsarətli və enerjili","Bold and energetic"],
+ ["Səbirli və etibarlı","Patient and reliable"],
+ ["Maraqlı və ünsiyyətcil","Curious and sociable"],
+ ["Həssas və qayğıkeş","Sensitive and caring"],
+ ["Özünəinamlı və yaradıcı","Confident and creative"],
+ ["Diqqətli və analitik","Careful and analytical"],
+ ["Zərif və balanslı","Elegant and balanced"],
+ ["Dərin və sirli","Deep and mysterious"],
+ ["Azad ruhlu və macəraçı","Free-spirited and adventurous"],
+ ["Məqsədyönlü və ciddi","Ambitious and disciplined"],
+ ["Yenilikçi və müstəqil","Innovative and independent"],
+ ["Xəyalpərəst və romantik","Dreamy and romantic"]
+];
+const messages=[
+ "Bu gün yeni fürsətlər qarşına çıxa bilər. Özünə güvən və cəsarətlə irəlilə.",
+ "Səbirli ol. Kiçik addımlar səni böyük məqsədlərinə yaxınlaşdıracaq.",
+ "Ünsiyyət və yeni tanışlıqlar üçün gözəl gündür.",
+ "Daxili hisslərinə qulaq as, amma qərarlarını düşünərək ver.",
+ "Yaradıcılığını göstərmək üçün özünə imkan yarat.",
+ "Planlarını qaydaya salmaq və özünə vaxt ayırmaq üçün uyğun gündür.",
+ "Münasibətlərdə tarazlığı qorumağa çalış.",
+ "Dərin düşüncələr sənə yeni baxış qazandıra bilər.",
+ "Yeni bir macəraya açıq ol, amma məsuliyyətlərini unutma.",
+ "Məqsədlərinə doğru səbirli şəkildə davam et.",
+ "Fərqli ideyaların bu gün sənə ilham verə bilər.",
+ "Hisslərini ifadə etməkdən çəkinmə və özünə qayğı göstər."
+];
+function populate(){
+ const options=signs.map((s,i)=>`<option value="${i}">${s[2]} ${english?s[1]:s[0]}</option>`).join("");
+ ["horoscopeSign","sign1","sign2"].forEach(id=>document.getElementById(id).innerHTML=options);
+ document.getElementById("zodiacCards").innerHTML=signs.map((s,i)=>`
+ <div class="card">
+ <div class="symbol">${s[2]}</div>
+ <h3>${english?s[1]:s[0]}</h3>
+ <p>${s[3]}</p>
+ <p>${descriptions[i][english?1:0]}</p>
+ </div>`).join("");
+}
+function changeLanguage(){
+ english=!english;
+ const ids={
+ heroText:["Kainatın sirlərini kəşf et, ulduzların dilini öyrən.","Discover the secrets of the universe and the language of stars."],
+ explore:["Kəşf etməyə başla ✧","Explore Now ✧"],
+ zodiacTitle:["12 Bürc","12 Zodiac Signs"],
+ zodiacSub:["Öz bürcünü kəşf et və ulduzların sənə nə söylədiyini öyrən.","Discover your sign and what the stars have to say."],
+ horoscopeTitle:["Gündəlik Ulduz Falı","Daily Horoscope"],
+ horoscopeSub:["Bürcünü seç və bugünkü mesajını oxu.","Choose your sign and read today's message."],
+ signLabel:["Bürcünü seç","Choose your sign"],
+ horoscopeButton:["Ulduz falımı göstər ✨","Show my horoscope ✨"],
+ loveTitle:["Sevgi Uyğunluğu","Love Compatibility"],
+ loveSub:["İki bürc arasındakı astroloji uyğunluğu kəşf et.","Discover the astrological compatibility between two signs."],
+ firstLabel:["Birinci bürc","First sign"],
+ secondLabel:["İkinci bürc","Second sign"],
+ loveButton:["Uyğunluğu hesabla ❤️","Check compatibility ❤️"],
+ tarotSub:["Bir kart seç və onun simvolik mesajını kəşf et.","Choose a card and discover its symbolic message."],
+ tarotButton:["Kartımı seç 🔮","Draw my card 🔮"],
+ birthTitle:["Doğum Xəritəsi","Birth Chart"],
+ birthSub:["Doğum məlumatlarını daxil et və Günəş bürcünü öyrən.","Enter your birth details and discover your Sun sign."],
+ dateLabel:["Doğum tarixi","Birth date"],
+ timeLabel:["Doğum saatı","Birth time"],
+ placeLabel:["Doğulduğun şəhər","City of birth"],
+ birthButton:["Bürcümü tap ✨","Find my sign ✨"]
+ };
+ for(const [id,v] of Object.entries(ids))document.getElementById(id).textContent=v[english?1:0];
+ document.querySelectorAll("nav a").forEach(a=>a.textContent=a.dataset[english?"en":"az"]);
+ document.getElementById("tarot").querySelector("h2").textContent="Tarot";
+ populate();
+}
+function showHoroscope(){
+ const i=+document.getElementById("horoscopeSign").value;
+ const msg=messages[i];
+ document.getElementById("horoscopeResult").innerHTML=
+ `<h3>${signs[i][2]} ${english?signs[i][1]:signs[i][0]}</h3>${english?[
+ "New opportunities may appear today. Trust yourself and move forward with courage.",
+ "Be patient. Small steps will bring you closer to your goals.",
+ "A wonderful day for communication and new connections.",
+ "Listen to your intuition, but make decisions thoughtfully.",
+ "Give yourself a chance to show your creativity.",
+ "A good day to organize your plans and take care of yourself.",
+ "Try to maintain balance in your relationships.",
+ "Deep thoughts may give you a new perspective.",
+ "Be open to adventure, but remember your responsibilities.",
+ "Keep working patiently toward your goals.",
+ "Your original ideas may inspire you today.",
+ "Do not hesitate to express your feelings and care for yourself."
+ ][i]:msg}<p><small>${english?"For reflection and entertainment":"Düşüncə və əyləncə məqsədlidir"}</small></p>`;
+}
+function compatibility(){
+ const a=+document.getElementById("sign1").value;
+ const b=+document.getElementById("sign2").value;
+ const score=50+((a*7+b*11)%46);
+ document.getElementById("loveResult").innerHTML=
+ `<h2>${score}% ❤️</h2>${english?"Your zodiac connection is unique! Explore each other's strengths and differences.":"Bürclərinizin əlaqəsi özünəməxsusdur! Bir-birinizin güclü tərəflərini və fərqlərini kəşf edin."}<p><small>${english?"An entertainment-based random score, not a scientific measurement.":"Əyləncə məqsədli təsadüfi göstəricidir, elmi ölçü deyil."}</small></p>`;
+}
+const tarot=[
+ ["The Sun ☀️","Sevinc, enerji və yeni başlanğıclar.","Joy, energy and new beginnings."],
+ ["The Moon 🌙","İntuisiya, xəyallar və daxili səs.","Intuition, dreams and inner voice."],
+ ["The Star ⭐","Ümid, ilham və yenilənmə.","Hope, inspiration and renewal."],
+ ["The Lovers ❤️","Sevgi, seçimlər və münasibətlər.","Love, choices and relationships."],
+ ["The World 🌍","Tamamlanma, inkişaf və yeni mərhələ.","Completion, growth and a new chapter."],
+ ["The Empress 🌹","Yaradıcılıq, bolluq və qayğı.","Creativity, abundance and care."]
+];
+function drawTarot(){
+ const c=tarot[Math.floor(Math.random()*tarot.length)];
+ document.getElementById("tarotResult").innerHTML=
+ `<h2>${c[0]}</h2>${c[english?2:1]}<p><small>${english?"For entertainment and reflection":"Əyləncə və düşüncə məqsədilə"}</small></p>`;
+}
+function birthSign(){
+ const val=document.getElementById("birthDate").value;
+ if(!val){alert(english?"Please enter your birth date.":"Doğum tarixini daxil et.");return;}
+ const d=new Date(val+"T12:00:00");
+ const day=d.getDate(),month=d.getMonth()+1;
+ let i;
+ if((month==3&&day>=21)||(month==4&&day<=19))i=0;
+ else if((month==4&&day>=20)||(month==5&&day<=20))i=1;
+ else if((month==5&&day>=21)||(month==6&&day<=20))i=2;
+ else if((month==6&&day>=21)||(month==7&&day<=22))i=3;
+ else if((month==7&&day>=23)||(month==8&&day<=22))i=4;
+ else if((month==8&&day>=23)||(month==9&&day<=22))i=5;
+ else if((month==9&&day>=23)||(month==10&&day<=22))i=6;
+ else if((month==10&&day>=23)||(month==11&&day<=21))i=7;
+ else if((month==11&&day>=22)||(month==12&&day<=21))i=8;
+ else if((month==12&&day>=22)||(month==1&&day<=19))i=9;
+ else if((month==1&&day>=20)||(month==2&&day<=18))i=10;
+ else i=11;
+ document.getElementById("birthResult").innerHTML=
+ `<h2>${signs[i][2]} ${english?signs[i][1]:signs[i][0]}</h2>${english?"Your Sun sign! For a full birth chart, the exact time and place are also needed.":"Sənin Günəş bürcün! Tam doğum xəritəsi üçün dəqiq saat və şəhər də lazımdır."}`;
+}
+populate();
+</script>
+</body>
+</html>
+
